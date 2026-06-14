@@ -32,6 +32,8 @@ jobs:
           pip3 install buildozer cython==0.29.33 virtualenv
 
       - name: Build APK
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME_17_X64 }}
         run: |
           yes | buildozer -v android debug
 
